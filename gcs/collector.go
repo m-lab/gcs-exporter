@@ -176,7 +176,8 @@ func count(ctx context.Context, w Walker, label labels, date time.Time) (int64, 
 	prefix := label.Experiment + "/" + label.Datatype + "/" + date.Format("2006/01/02/")
 	start := time.Now()
 
-	// Count number of files.
+	// Count number of files. The callback cannot fail and explicitly returns
+	// nil to signal that we want to count every object.
 	err := w.Walk(ctx, prefix, func(o *storagex.Object) error {
 		// TODO: should be possible to collect min/max creation timestamps to observe transfer start/stop times.
 		// TODO: check that files match archives and count non-matching filenames.
